@@ -277,16 +277,13 @@ def main():
     #** init default conf from grafana with set label.
     config['cur_grafana'] = config['grafana'][args.grafana_label]
 
-#************
-    if not 'token' in config['cur_grafana']:
-        logger.error("no token has been specified in grafana config label '{0}'.".format(args.grafana_label))
-        sys.exit(1)
-
     params = {
         'host': config['cur_grafana'].get('host', 'localhost'),
         'protocol': config['cur_grafana'].get('protocol', 'http'),
         'port': config['cur_grafana'].get('port', '3000'),
         'token': config['cur_grafana'].get('token'),
+        'username': config['cur_grafana'].get('username'),
+        'password': config['cur_grafana'].get('password'),
         'verify_ssl': config['cur_grafana'].get('verify_ssl', True),
         'search_api_limit': config['cur_grafana'].get('search_api_limit', 5000),
         'folder': config['general'].get('grafana_folder', 'General'),
@@ -472,6 +469,8 @@ def main():
                     'protocol': config['cur_grafana'].get('protocol', 'http'),
                     'port': config['cur_grafana'].get('port', '3000'),
                     'token': config['cur_grafana'].get('token'),
+                    'username': config['cur_grafana'].get('username'),
+                    'password': config['cur_grafana'].get('password'),
                     'verify_ssl': config['cur_grafana'].get('verify_ssl', True),
                     'search_api_limit': config['cur_grafana'].get('search_api_limit', 5000),
                     'folder': config['general'].get('grafana_folder', 'General'),

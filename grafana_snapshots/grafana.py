@@ -77,9 +77,10 @@ class Grafana(object):
             config['host'] = kwargs.get('host', 'localhost')
             config['port'] = kwargs.get('port', 3000)
             config['token'] = kwargs.get('token', None)
-            if config['token'] is None:
-                raise GrafanaClient.GrafanaBadInputError('grafana token is not defined')
-
+            config['username'] = kwargs.get('username', None)
+            config['password'] = kwargs.get('password', None)
+            if config['token'] is None and not all(False for c in (config['username'], config['password']) if c is None):
+                raise GrafanaClient.GrafanaBadInputError('Auth is not defined')
             config['verify_ssl'] = kwargs.get('verify_ssl', True)
 
         self.search_api_limit = kwargs.get('search_api_limit', 5000)
@@ -99,7 +100,7 @@ class Grafana(object):
         #* build an api object
         if url is None:
             self.grafana_api = GrafanaApi.GrafanaApi(
-                auth=config['token'],
+                auth=config['token'] if config['token'] is not None else (config['username'], config['password']),
                 host=config['host'],
                 protocol=config['protocol'],
                 port=config['port'],
