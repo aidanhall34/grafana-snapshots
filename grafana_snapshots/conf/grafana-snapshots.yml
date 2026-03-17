@@ -13,6 +13,8 @@ grafana:
     host: localhost
     port: 3000
     token: "____APIKEY____"
+    username: "____USERNAME____"
+    password: "____GRAFANA_PASSWORD____"
     search_api_limit: 5000
     verify_ssl: true
 
@@ -32,4 +34,3 @@ contexts:
     vars:
       device: "host-1"
       # interface": ".*"
-
